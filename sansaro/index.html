@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>산사로 Sansaro · 한국 문화유산 체험 예약</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="템플스테이, 사찰 해설 투어, 전통문화 클래스, 보존 현장 백스테이지 투어를 한국어·영어·일본어로 예약하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, refined: a premium booking site shown to a company head and Buddhist order leaders
+   IDEA a quiet luxury travel catalogue (Klook / Airbnb Experiences structure) for Korean temples and conservation sites
+   PICTURE full-bleed photographs: hero, category tiles, cards, gallery mosaic on detail pages
+   COLOUR white ground, near-black ink, deep pine #1f3b33, muted gold #a8823c for marks that matter
+   TYPE Noto Serif KR display + Noto Sans KR text
+   LAYOUT laptop: hero photo with title low-left and search bar across; phone: title, photo, search stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f0e);--ink:light-dark(#16140f,#efece6);--muted:light-dark(#5d5a53,#aaa59b);--pine:light-dark(#1f3b33,#8cc3aa);--gold:light-dark(#a8823c,#d4b06a);--soft:light-dark(#f4f2ee,#181a18);--line:light-dark(#e3e0da,#2a2c29);--card:light-dark(#ffffff,#141614);--red:light-dark(#b23a26,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Noto Sans JP",system-ui,sans-serif;margin:0;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#111;z-index:30}
+h1,h2,h3,.serif{font-family:"Noto Serif KR","Noto Sans JP",serif;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0}
+h2{font-size:clamp(24px,2.8vw,34px)}h3{font-size:19px}
+a{color:inherit}button{font:inherit;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.demo{background:#111;color:#e9e4da;font-size:13.5px;padding:7px max(5vw,16px);text-align:center}
+.demo b{color:var(--gold)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px,env(safe-area-inset-left,0px))}
+.hd{display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.logo{text-decoration:none;font-family:"Noto Serif KR",serif;font-size:23px;font-weight:700;white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.logo span{color:var(--gold)}
+.logo small{font:500 12px "Noto Sans KR",sans-serif;color:var(--muted)}
+nav{display:flex;gap:2px;flex-wrap:wrap;flex:1}
+nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;color:var(--muted)}
+nav a:hover,nav a.on{color:var(--ink);background:var(--soft)}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.langs button{background:none;border:0;color:var(--muted);padding:6px 12px;font-size:13.5px}
+.langs button.on{background:var(--ink);color:var(--bg);font-weight:700}
+.ph{position:relative;overflow:hidden;background:var(--soft)}
+.ph .pl{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.7);font-size:13px;letter-spacing:.02em}
+.hero{position:relative;min-height:min(78vh,720px);display:grid;align-items:end;color:#fff}
+.hero .ph{position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.62))}
+.hero .in{position:relative;z-index:2;padding:0 max(5vw,16px) 34px;max-width:1240px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(34px,5vw,62px);max-width:14em;line-height:1.12}
+.hero p{font-size:18px;max-width:36em;margin:14px 0 26px;opacity:.92}
+.search{background:var(--card);color:var(--ink);border-radius:18px;padding:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:4px;box-shadow:0 18px 40px rgba(0,0,0,.28);max-width:1040px}
+.search label{display:grid;gap:2px;font-size:12.5px;color:var(--muted);font-weight:700;padding:6px 12px;border-right:1px solid var(--line)}
+.search label:nth-of-type(4){border-right:0}
+.search select,.search input{border:0;padding:4px 0;background:transparent;font-size:16px}
+select,input,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:13px 22px;font-weight:700;font-size:16px;white-space:nowrap;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{opacity:.88}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-bottom:1px solid var(--line)}
+.trust div{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--muted)}
+.trust b{display:block;color:var(--ink);font-size:15.5px}
+.trust svg{width:28px;height:28px;flex:none;color:var(--gold)}
+.sec-hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sec-hd p{margin:6px 0 0;color:var(--muted)}
+.more{font-weight:700;text-decoration:none;border-bottom:1.5px solid}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cat{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;text-decoration:none;color:#fff;border:0;padding:0;background:none;text-align:left}
+.cat .ph{position:absolute;inset:0}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
+.cat div.t{position:absolute;left:18px;bottom:16px;right:18px;z-index:2}
+.cat b{font-family:"Noto Serif KR",serif;font-size:22px;display:block}
+.cat span{font-size:14px;opacity:.88}
+.cat.on{outline:3px solid var(--gold);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 22px}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.card .ph{border-radius:14px;aspect-ratio:4/3}
+.card:hover img{transform:scale(1.03)}
+.card img{transition:transform .4s}
+.demo-tag{position:absolute;left:10px;top:10px;z-index:2;background:rgba(17,17,17,.72);color:#fff;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:.03em}
+.card .m{font-size:13.5px;color:var(--muted)}
+.card .t{font-size:17px;font-weight:700;line-height:1.35}
+.card .f{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:12.5px;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.pill.g{color:var(--pine);background:color-mix(in srgb,var(--pine) 10%,transparent)}
+.price{font-weight:700;font-size:17px;white-space:nowrap}
+.price small{font-weight:400;font-size:13px;color:var(--muted)}
+.temples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.tcard{text-decoration:none;display:grid;gap:10px}
+.tcard .ph{aspect-ratio:3/4;border-radius:14px}
+.tcard .o{font-size:13px;color:var(--gold);font-weight:700}
+.feature{position:relative;color:#fff;min-height:520px;display:grid;align-items:center}
+.feature .ph{position:absolute;inset:0}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.15))}
+.feature .in{position:relative;z-index:2;max-width:1240px;margin:0 auto;width:100%;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.feature h2{font-size:clamp(28px,3.6vw,44px);max-width:12em}
+.feature p{max-width:30em;opacity:.9;font-size:17px;margin:16px 0 24px}
+.regions{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:15px}
+.chip.on,.chip:hover{border-color:var(--ink)}
+.chip b{color:var(--muted);font-weight:400;margin-left:4px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.cta{background:var(--soft)}
+.cta ul{margin:14px 0 24px;padding-left:20px}
+.cta li{margin:6px 0}
+.cta .ph{border-radius:18px;aspect-ratio:4/3}
+footer{background:#111;color:#bdb7ab;font-size:13.5px}
+footer .wrap{display:grid;grid-template-columns:1fr 2fr;gap:24px}
+footer a{color:#e6dfd0}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:14px}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:clamp(280px,42vw,480px);border-radius:18px;overflow:hidden}
+.gal .ph:first-child{grid-row:1/3}.gal.g3{grid-template-columns:2fr 1fr}.gal.g2{grid-template-columns:2fr 1fr;grid-template-rows:1fr}.gal.g2 .ph:first-child{grid-row:auto}.gal.g1{grid-template-columns:1fr;grid-template-rows:1fr}
+.dt{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:28px}
+.dt h1{font-size:clamp(28px,3.6vw,40px);margin:8px 0 12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;padding:18px 0;border-block:1px solid var(--line);margin:18px 0}
+.facts div{font-size:14px;color:var(--muted)}
+.facts b{display:block;color:var(--ink);font-size:15.5px}
+.dt section{padding:22px 0;border-bottom:1px solid var(--line)}
+.dt section h3{margin-bottom:10px}
+.hl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.hl li{padding-left:22px;position:relative}
+.hl li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.sched{list-style:none;padding:0;margin:0}
+.sched li{display:grid;grid-template-columns:4.5em 1fr;gap:16px;padding:9px 0;position:relative}
+.sched b{color:var(--pine);font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.note{font-size:14px;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700}
+.host{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:center}
+.host .ph{width:88px;height:88px;border-radius:50%}
+.pending{border:1.5px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:15px}
+.box{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.sticky{position:sticky;top:90px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:grid;place-items:center;padding:16px}
+.modal{background:var(--bg);border-radius:18px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:24px}
+.steps{display:flex;gap:6px;margin:10px 0 16px}
+.steps span{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.steps span.on{background:var(--gold)}
+.dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.dates button{scroll-snap-align:start;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px;min-width:62px;display:grid;font-size:12.5px;line-height:1.3}
+.dates button b{font-size:18px}
+.dates button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.dates button:disabled{opacity:.35;cursor:not-allowed}
+.ppl{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ctr{display:flex;align-items:center;gap:12px}
+.ctr button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px}
+.fl{display:grid;gap:6px;margin-top:14px;font-size:14px;color:var(--muted);font-weight:500}
+.sum{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin:18px 0 12px}
+.pays{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.pays div{border:1.5px solid var(--line);border-radius:10px;padding:12px;text-align:center;font-weight:500;opacity:.6;font-size:14px}
+.row2{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.ok{background:var(--soft);border-left:4px solid var(--gold);padding:14px 16px;border-radius:8px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bars i{display:block;height:10px;border-radius:5px;background:var(--pine)}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.ben{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px;margin-top:24px}
+.ben div{border-top:2px solid var(--gold);padding-top:12px}
+.ben h3{font-size:17px;margin-bottom:6px}
+.ben p{margin:0;font-size:15px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
+.flow div{background:var(--soft);border-radius:12px;padding:14px;font-size:14.5px}
+.flow div b{display:block;font-family:"Noto Serif KR",serif;font-size:17px;margin-bottom:4px}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.credits{font-size:12px;color:#8e887c;margin-top:12px}
+@media(max-width:900px){.search{grid-template-columns:1fr 1fr}.search label{border-right:0;border-bottom:1px solid var(--line)}.search .btn{grid-column:1/-1}.cats,.temples{grid-template-columns:1fr 1fr}.trust{grid-template-columns:1fr 1fr}.split,.dt{grid-template-columns:1fr}.sticky{position:static}.kpis{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}footer .wrap{grid-template-columns:1fr}}
+@media(max-width:760px){.hd{gap:8px 12px}.logo{flex:1}.logo small{display:none}.langs{order:2}nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}.gal{grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr;height:420px}.gal .ph:first-child{grid-column:1/3;grid-row:1}.gal .ph:nth-child(n+4){display:none}.gal.g3,.gal.g2{grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr}.gal.g2 .ph:first-child,.gal.g3 .ph:first-child{grid-column:1/3;grid-row:1}.gal.g2 .ph:last-child{grid-column:1/3}}
+@media(max-width:600px){.hero{min-height:640px}.hero .in{padding-top:150px}.search{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.form2,.two{grid-template-columns:1fr}table{font-size:13px}th,td{padding:6px 4px}.feature{min-height:460px}}
+.hero{overflow:hidden}
+.hero-slides img{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease;will-change:transform,opacity;transform-origin:50% 60%}
+.hero-slides img.on{opacity:1}
+.kb0{animation:kb0 16s ease-out both}.kb1{animation:kb1 16s ease-out both}.kb2{animation:kb2 16s ease-out both}.kb3{animation:kb3 16s ease-out both}
+@keyframes kb0{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+@keyframes kb1{from{transform:scale(1.14) translate(2%,0)}to{transform:scale(1.03) translate(-1%,-1%)}}
+@keyframes kb2{from{transform:scale(1.04) translate(-1.5%,1%)}to{transform:scale(1.15) translate(1.5%,-1%)}}
+@keyframes kb3{from{transform:scale(1.12) translate(0,-2%)}to{transform:scale(1.02) translate(0,1%)}}
+.mist{position:absolute;inset:-10% -50%;pointer-events:none;opacity:.55;mix-blend-mode:screen}
+.mist.m1{background:radial-gradient(ellipse 40% 18% at 30% 70%,rgba(255,255,255,.22),transparent 70%),radial-gradient(ellipse 35% 14% at 75% 62%,rgba(255,255,255,.16),transparent 70%);animation:drift 46s linear infinite alternate}
+.mist.m2{background:radial-gradient(ellipse 45% 16% at 55% 80%,rgba(255,255,255,.18),transparent 70%),radial-gradient(ellipse 30% 12% at 15% 55%,rgba(255,255,255,.12),transparent 70%);animation:drift 64s linear infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+.hero .in{animation:rise 1.4s .2s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header><div class="hd">
+  <a class="logo" href="#home"><span id="logoName" style="color:inherit">산사로</span><span>.</span> <small id="logoSub"></small></a>
+  <nav id="nav"></nav>
+  <div class="langs" id="langs"><button data-l="ko">한국어</button><button data-l="en">EN</button><button data-l="ja">日本語</button></div>
+</div></header>
+<main id="app"></main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+<div id="modalRoot"></div>
+
+<script>
+{
+const PHOTOS=Object.fromEntries((/*IMGS*/['bs-cover','bs-diagnosis','bs-vault','cat-class','cat-heritage','cat-templestay','cat-tour','cls-family','cls-microscope','dancheong','dc-artwork','dc-cover','dc-pigments','forest-cover','forest-tea','forest-walk','haedam','hall','hero','hero-2','hero-3','hero-4','lab','meal','mukhyang','pr-cover','pr-lunch','pr-site','room','songha','stay-cover','storage','sunrise-cover','sunrise-tea','sunrise-zen','sutra','sutra-pagoda','tea','tour-cover','tour-gate','unhae','wood']).map(k=>[k,{src:'img/'+k+'.jpg'}]));
+const T={
+ko:{sub:'문화유산 체험 예약',nav:['체험','입점 사찰','사찰·종단 입점 안내','파트너 관리자'],
+h1:'산사의 시간, 보존 전문가의 시선으로',hp:'템플스테이부터 보존처리실 백스테이지까지. 한국의 문화유산 체험을 내 언어로 찾고 바로 예약하세요.',
+where:'지역',type:'체험 유형',date:'날짜',lang:'해설 언어',any:'전체',searchBtn:'검색',
+types:{all:'전체',templestay:'템플스테이',tour:'사찰 해설 투어',class:'전통문화 클래스',heritage:'보존 현장'},
+typeSub:{templestay:'산사에서 하룻밤',tour:'전문가와 걷는 경내',class:'단청·사경·차담',heritage:'수장고와 보존처리실'},
+trust:[['즉시 예약 확정','잔여석이 있으면 바로 확정됩니다'],['24시간 전 무료 취소','일정이 바뀌어도 부담 없이'],['한·영·일 고객 지원','예약 전후 내 언어로 문의'],['안전한 결제','국내 카드·간편결제·해외 카드']],
+cats:'어떤 체험을 찾으세요?',feat:'추천 체험',featP:'입점 사찰과 보존 현장의 프로그램을 한곳에서 비교하세요.',all:'전체 보기',none:'조건에 맞는 체험이 없습니다.',
+tt:'입점 사찰',ttP:'종단과 지역이 다른 사찰들이 함께합니다.',
+fh:'보존 전문가가 여는 문화유산의 뒷문',fp:'평소 공개되지 않는 수장고와 보존처리실을 8명 이하 소수로 둘러봅니다. 목조 문화재를 지켜 온 보존과학자가 직접 안내합니다.',fb:'백스테이지 투어 보기',
+reg:'지역별로 찾기',
+ct:'사찰과 종단을 위한 안내',cp:'외국인 예약 창구와 다국어 소개 페이지를 비용 부담 없이 여세요.',cl:['창립 파트너 사찰은 첫 1년 사용료 0원','사찰 소개 다국어 페이지 제작 대행','예약·정원·정산을 휴대폰으로 관리','일정·정원·공개 범위는 사찰이 결정'],cb:'입점 안내 보기',
+pp:'/ 1인',bkL:'예약',from:'부터',free:'무료 취소',inst:'즉시 확정',dur:'소요 시간',cap:'정원',gl:'해설 언어',
+hl:'하이라이트',ov:'체험 소개',sch:'일정',inc:'포함',exc:'불포함',excT:'교통비, 개인 경비',meet:'모이는 곳',meetT:'예약 확정 후 지도와 함께 안내해 드립니다.',pol:'취소 정책',polT:'체험 24시간 전까지 전액 환불, 이후 취소 시 환불되지 않습니다. 사찰 사정으로 취소되면 전액 환불합니다.',
+etq:'알아 두세요',etqT:['어깨와 무릎을 가리는 편안한 옷을 입어 주세요.','법당 안에서는 사진 촬영 전 안내를 따라 주세요.','수행 중인 공간은 출입이 제한될 수 있습니다.'],
+faq:'자주 묻는 질문',faqs:[['불교 신자가 아니어도 참여할 수 있나요?','네. 외국인 템플스테이 참가자 대부분은 종교가 아니라 문화와 명상을 경험하려는 분들입니다.'],['혼자 예약해도 되나요?','네. 1인부터 예약할 수 있으며, 프라이빗 상품은 최소 인원이 다를 수 있습니다.'],['해설은 어떤 언어로 진행되나요?','상품마다 표시된 해설 언어로 진행됩니다. 예약 시 원하는 언어를 선택하세요.']],
+host:'운영 사찰',rev:'이용 후기',revP:'아직 등록된 후기가 없습니다. 체험 후 첫 후기를 남겨 주세요.',book:'예약하기',bookN:'체험 24시간 전까지 무료 취소',temple:'사찰 정보',progs:'이 사찰의 체험',back:'체험 목록',
+foot:'한국 문화유산 체험 예약 플랫폼 · 문화재 해설 감수: 한켐 보존과학 전문가',
+bk:{t:'예약',d:'날짜 선택',ad:'성인',ch:'청소년 (13~18세)',gl:'해설 언어',nm:'예약자 이름',em:'이메일',tot:'합계',next:'다음',prev:'이전',pay:'결제 수단',pays:['국내 카드','카카오페이 · 토스페이','해외 카드 (Visa/Master)','PayPal'],payN:'결제는 PG사의 안전한 결제창에서 진행됩니다.',conf:'결제하고 예약하기',done:'예약이 완료되었습니다',doneP:'확정 메일을 보내 드렸습니다. 체험 전날 모이는 곳과 준비물을 다시 안내해 드립니다.',close:'닫기',full:'마감',left:'잔여',req:'이름과 이메일을 입력해 주세요.',no:'예약 번호'}},
+en:{sub:'Korean heritage experiences',nav:['Experiences','Temples','For temples','Partner admin'],
+h1:'Temple time, through a conservator’s eyes',hp:'From temple stays to the backstage of a conservation studio. Find Korean heritage experiences in your language and book instantly.',
+where:'Region',type:'Type',date:'Date',lang:'Guide language',any:'All',searchBtn:'Search',
+types:{all:'All',templestay:'Temple stay',tour:'Guided temple tour',class:'Culture class',heritage:'Behind the scenes'},
+typeSub:{templestay:'A night in the mountains',tour:'Walk the grounds with an expert',class:'Dancheong, sutra copying, tea',heritage:'Vaults and conservation studios'},
+trust:[['Instant confirmation','Confirmed as soon as seats are available'],['Free cancellation 24h ahead','Plans change, no stress'],['Support in KO · EN · JA','Ask before and after booking'],['Secure payment','Korean cards, easy pay, overseas cards']],
+cats:'What would you like to experience?',feat:'Recommended experiences',featP:'Compare programs from partner temples and conservation sites.',all:'See all',none:'No experiences match.',
+tt:'Partner temples',ttP:'Temples from different Buddhist orders and regions.',
+fh:'The back door to Korean heritage, opened by conservators',fp:'Visit storage vaults and conservation studios normally closed to the public, in groups of up to 8, guided by the conservators who care for wooden heritage.',fb:'See the backstage tour',
+reg:'Browse by region',
+ct:'For temples and Buddhist orders',cp:'Open a multilingual booking channel for international visitors at no cost.',cl:['Founding partners: no fee for the first year','We build your multilingual temple page','Manage bookings on your phone','Temples decide schedule, capacity and access'],cb:'Partner information',
+pp:'/ person',bkL:'Booking',from:'from',free:'Free cancellation',inst:'Instant confirmation',dur:'Duration',cap:'Group size',gl:'Guide language',
+hl:'Highlights',ov:'About this experience',sch:'Schedule',inc:'Included',exc:'Not included',excT:'Transport, personal expenses',meet:'Meeting point',meetT:'Sent with a map once your booking is confirmed.',pol:'Cancellation policy',polT:'Full refund up to 24 hours before. No refund after that. Full refund if the temple cancels.',
+etq:'Good to know',etqT:['Wear comfortable clothes covering shoulders and knees.','Follow guidance before taking photos inside halls.','Practice areas may be closed to visitors.'],
+faq:'FAQ',faqs:[['Do I need to be Buddhist?','No. Most international participants come for culture and meditation, not religion.'],['Can I book alone?','Yes, from one person. Private programs may have a minimum.'],['Which language is the guide in?','As listed on each program. Choose your language when booking.']],
+host:'Hosted by',rev:'Reviews',revP:'No reviews yet. Be the first to share yours after your visit.',book:'Book now',bookN:'Free cancellation up to 24 hours before',temple:'Temple',progs:'Experiences at this temple',back:'All experiences',
+foot:'Booking platform for Korean heritage experiences · Heritage commentary reviewed by Hanchem conservators',
+bk:{t:'Booking',d:'Choose a date',ad:'Adults',ch:'Youth (13–18)',gl:'Guide language',nm:'Name',em:'Email',tot:'Total',next:'Next',prev:'Back',pay:'Payment',pays:['Korean cards','Kakao Pay · Toss Pay','International cards (Visa/Master)','PayPal'],payN:'Payment is processed in a secure payment window.',conf:'Pay and book',done:'Your booking is confirmed',doneP:'A confirmation email is on its way. We will send the meeting point and what to bring the day before.',close:'Close',full:'Full',left:'left',req:'Please enter your name and email.',no:'Booking no.'}},
+ja:{sub:'文化遺産体験予約',nav:['体験','参加寺院','寺院・宗派向け案内','パートナー管理'],
+h1:'山寺の時間を、保存専門家のまなざしで',hp:'テンプルステイから保存処理室のバックステージまで。韓国の文化遺産体験を自分の言語で探して、すぐに予約。',
+where:'地域',type:'体験タイプ',date:'日付',lang:'解説言語',any:'すべて',searchBtn:'検索',
+types:{all:'すべて',templestay:'テンプルステイ',tour:'寺院ガイドツアー',class:'伝統文化クラス',heritage:'保存の現場'},
+typeSub:{templestay:'山寺で一泊',tour:'専門家と歩く境内',class:'丹青・写経・茶談',heritage:'収蔵庫と保存処理室'},
+trust:[['即時予約確定','空きがあればすぐ確定'],['24時間前まで無料キャンセル','予定が変わっても安心'],['韓・英・日でサポート','予約前後も自分の言語で'],['安全な決済','韓国カード・簡単決済・海外カード']],
+cats:'どんな体験をお探しですか？',feat:'おすすめの体験',featP:'参加寺院と保存現場のプログラムを比較できます。',all:'すべて見る',none:'条件に合う体験がありません。',
+tt:'参加寺院',ttP:'宗派や地域の異なる寺院が参加しています。',
+fh:'保存の専門家が開く、文化遺産の裏口',fp:'普段は公開されない収蔵庫や保存処理室を、8名以下の少人数で。木造文化財を守ってきた保存科学者が直接ご案内します。',fb:'バックステージツアーを見る',
+reg:'地域から探す',
+ct:'寺院・宗派の皆さまへ',cp:'外国人向けの予約窓口と多言語の紹介ページを無料で開設できます。',cl:['創立パートナー寺院は初年度利用料0円','多言語の寺院ページを代行制作','予約・定員・精算をスマホで管理','日程・定員・公開範囲は寺院が決定'],cb:'参加案内を見る',
+pp:'/ 1名',bkL:'予約',from:'〜',free:'無料キャンセル',inst:'即時確定',dur:'所要時間',cap:'定員',gl:'解説言語',
+hl:'ハイライト',ov:'体験について',sch:'日程',inc:'含まれるもの',exc:'含まれないもの',excT:'交通費、個人的な費用',meet:'集合場所',meetT:'予約確定後、地図とともにご案内します。',pol:'キャンセルポリシー',polT:'24時間前まで全額返金。それ以降は返金不可。寺院都合で中止の場合は全額返金します。',
+etq:'ご注意',etqT:['肩と膝が隠れる楽な服装でお越しください。','堂内の撮影は案内に従ってください。','修行中の空間は立ち入りが制限される場合があります。'],
+faq:'よくある質問',faqs:[['仏教徒でなくても参加できますか？','はい。外国人参加者の多くは、宗教ではなく文化や瞑想の体験を目的にいらっしゃいます。'],['一人でも予約できますか？','はい、1名から予約できます。プライベート商品は最少人数が異なる場合があります。'],['解説は何語ですか？','各商品に表示された言語で行います。予約時にご希望の言語をお選びください。']],
+host:'運営寺院',rev:'レビュー',revP:'まだレビューはありません。体験後、最初のレビューをお寄せください。',book:'予約する',bookN:'24時間前まで無料キャンセル',temple:'寺院情報',progs:'この寺院の体験',back:'体験一覧',
+foot:'韓国の文化遺産体験予約プラットフォーム · 文化財解説監修：ハンケム保存科学専門家',
+bk:{t:'予約',d:'日付を選択',ad:'大人',ch:'青少年（13〜18歳）',gl:'解説言語',nm:'お名前',em:'メール',tot:'合計',next:'次へ',prev:'戻る',pay:'お支払い方法',pays:['韓国発行カード','カカオペイ · トスペイ','海外カード（Visa/Master）','PayPal'],payN:'お支払いは安全な決済画面で行われます。',conf:'支払って予約する',done:'ご予約が確定しました',doneP:'確認メールをお送りしました。前日に集合場所と持ち物を改めてご案内します。',close:'閉じる',full:'満席',left:'残り',req:'お名前とメールを入力してください。',no:'予約番号'}}};
+
+const TEMPLES=[
+{id:'unhae',name:{ko:'운해사',en:'Unhaesa',ja:'雲海寺'},order:{ko:'대한불교조계종',en:'Jogye Order',ja:'曹渓宗'},region:'gb',
+ d:{ko:'구름바다가 내려다보이는 해발 700m 산중 사찰. 새벽 예불과 발우공양으로 하루를 여는 전통 템플스테이를 운영합니다.',en:'A mountain temple 700 m up, overlooking a sea of clouds. Runs a traditional temple stay that begins with dawn chanting and a formal monastic meal.',ja:'雲海を見下ろす標高700mの山寺。夜明けの礼仏と鉢盂供養（はちうくよう）で一日が始まる伝統的なテンプルステイを運営しています。'}},
+{id:'haedam',name:{ko:'해담사',en:'Haedamsa',ja:'海潭寺'},order:{ko:'한국불교태고종',en:'Taego Order',ja:'太古宗'},region:'jn',
+ d:{ko:'남해 바다를 마주한 바닷가 사찰. 단청 문양 그리기와 해돋이 명상으로 외국인 방문객에게 사랑받습니다.',en:'A seaside temple facing the southern sea, loved by international visitors for dancheong painting and sunrise meditation.',ja:'南海に面した海辺の寺。丹青文様の彩色体験と日の出の瞑想で、海外からの訪問者に親しまれています。'}},
+{id:'mukhyang',name:{ko:'묵향사',en:'Mukhyangsa',ja:'墨香寺'},order:{ko:'대한불교천태종',en:'Cheontae Order',ja:'天台宗'},region:'cb',
+ d:{ko:'오래된 삼층석탑이 있는 도심 근교 사찰. 사경(경전 옮겨 쓰기)과 명상으로 반나절 체험을 엽니다.',en:'A temple near the city with an old three-story stone pagoda, offering half-day sutra copying and meditation.',ja:'古い三層石塔が残る都市近郊の寺。写経と瞑想の半日体験を開いています。'}},
+{id:'songha',name:{ko:'송하암',en:'Songha-am',ja:'松下庵'},order:{ko:'대한불교조계종',en:'Jogye Order',ja:'曹渓宗'},region:'gw',
+ d:{ko:'소나무 숲속의 작은 암자. 숲 명상과 차담 위주의 조용한 1박 2일 프로그램을 운영합니다.',en:'A small hermitage in a pine forest, running a quiet overnight program of forest meditation and tea.',ja:'松林の中の小さな庵。森の瞑想と茶談を中心にした静かな1泊2日のプログラムを運営しています。'}},
+{id:'lab',name:{ko:'한켐 보존과학센터',en:'Hanchem Conservation Center',ja:'ハンケム保存科学センター'},order:{ko:'문화재 보존 현장',en:'Heritage conservation site',ja:'文化財保存の現場'},region:'gg',
+ d:{ko:'목조 문화재와 유물을 보존 처리하는 현장. 소수 예약제로 수장고와 보존처리실을 공개합니다.',en:'A working conservation site for wooden heritage and artifacts, opening its vault and studio to small groups by reservation.',ja:'木造文化財や遺物の保存処理を行う現場。少人数の予約制で収蔵庫と保存処理室を公開しています。'}}
+];
+const REG={gb:{ko:'경북',en:'Gyeongbuk',ja:'慶尚北道'},jn:{ko:'전남',en:'Jeonnam',ja:'全羅南道'},cb:{ko:'충북',en:'Chungbuk',ja:'忠清北道'},gw:{ko:'강원',en:'Gangwon',ja:'江原道'},gg:{ko:'경기',en:'Gyeonggi',ja:'京畿道'}};
+
+const EXP=[
+{id:'unhae-stay',t:'unhae',type:'templestay',price:90000,cap:12,langs:['ko','en','ja'],seed:5,
+ n:{ko:'구름바다 새벽 템플스테이 1박 2일',en:'Sea of Clouds Temple Stay, 2 days 1 night',ja:'雲海の夜明けテンプルステイ 1泊2日'},dur:{ko:'1박 2일',en:'2 days',ja:'1泊2日'},
+ d:{ko:'새벽 3시 반 도량석 목탁 소리에 깨어 예불에 참여하고, 발우공양과 108배, 스님과의 차담으로 이어지는 전통 템플스테이입니다. 외국인 참가자를 위해 사전 안내 영상과 다국어 해설을 제공합니다.',en:'Wake to the moktak at 3:30 a.m., join dawn chanting, then a formal monastic meal, 108 prostrations and tea with a monk. Pre-arrival videos and multilingual commentary are provided.',ja:'午前3時半、木魚の音で目覚めて礼仏に参加し、鉢盂供養、百八拝、僧侶との茶談へと続く伝統的なテンプルステイです。海外の参加者向けに事前案内動画と多言語解説をご用意しています。'},
+ s:[['14:00',{ko:'입소, 수련복 환복, 사찰 예절 안내',en:'Check-in, temple clothes, etiquette',ja:'受付、修行服への着替え、寺院の作法案内'}],['15:00',{ko:'경내 산책과 전각 해설',en:'Temple grounds walk and hall talk',ja:'境内散策と堂宇の解説'}],['18:00',{ko:'저녁 예불',en:'Evening chanting',ja:'夕方の礼仏'}],['03:30',{ko:'새벽 예불, 108배',en:'Dawn chanting, 108 prostrations',ja:'夜明けの礼仏、百八拝'}],['07:00',{ko:'발우공양, 스님과 차담',en:'Monastic meal, tea with a monk',ja:'鉢盂供養、僧侶との茶談'}]],
+ inc:{ko:'숙박(남녀 분리 객실), 사찰음식 3식, 수련복, 다국어 해설',en:'Lodging (separate rooms), 3 temple meals, clothes, multilingual guide',ja:'宿泊（男女別室）、精進料理3食、修行服、多言語解説'}},
+{id:'unhae-tour',t:'unhae',type:'tour',price:35000,cap:15,langs:['ko','en','ja'],seed:8,
+ n:{ko:'보존 전문가와 걷는 운해사 반나절',en:'Half-day Unhaesa walk with a conservator',ja:'保存専門家と歩く雲海寺 半日'},dur:{ko:'2시간 30분',en:'2.5 hours',ja:'2時間30分'},
+ d:{ko:'대웅전 단청이 왜 이런 색인지, 목조 건축이 수백 년을 버티는 비결은 무엇인지 보존과학자가 직접 설명합니다. 마지막은 경내 찻집에서 차담으로 마무리합니다.',en:'A conservator explains why dancheong uses these colors and how wooden halls last for centuries, ending with tea on the grounds.',ja:'大雄殿の丹青はなぜこの色なのか、木造建築が数百年持ちこたえる秘訣は何か。保存科学者が直接解説し、最後は境内の茶房で茶談を楽しみます。'},
+ s:[['10:00',{ko:'일주문 집결',en:'Meet at the One-Pillar Gate',ja:'一柱門に集合'}],['10:15',{ko:'천왕문·대웅전 해설',en:'Heavenly Kings Gate and main hall',ja:'天王門・大雄殿の解説'}],['11:30',{ko:'단청·목조 보존 이야기',en:'Dancheong and wood conservation',ja:'丹青と木造保存の話'}],['12:00',{ko:'차담',en:'Tea time',ja:'茶談'}]],
+ inc:{ko:'전문가 해설, 차와 다과, 다국어 수신기',en:'Expert guide, tea and snacks, multilingual receiver',ja:'専門家の解説、お茶とお菓子、多言語受信機'}},
+{id:'haedam-dancheong',t:'haedam',type:'class',price:60000,cap:10,langs:['ko','en'],seed:13,
+ n:{ko:'바닷가 사찰에서 단청 문양 그리기',en:'Dancheong painting at a seaside temple',ja:'海辺の寺で丹青文様を描く'},dur:{ko:'2시간',en:'2 hours',ja:'2時間'},
+ d:{ko:'사찰 건물을 장식하고 보호하는 단청의 의미를 배우고, 연꽃 문양을 직접 채색해 액자로 가져갑니다.',en:'Learn what dancheong means and how it protects wood, then paint a lotus pattern to take home framed.',ja:'寺院の建物を飾り、守る丹青の意味を学び、蓮の文様を自分で彩色して額に入れて持ち帰ります。'},
+ s:[['14:00',{ko:'단청 이야기',en:'About dancheong',ja:'丹青の話'}],['14:30',{ko:'문양 채색 실습',en:'Painting practice',ja:'文様の彩色実習'}],['15:40',{ko:'차담, 작품 포장',en:'Tea, wrap your work',ja:'茶談、作品の梱包'}]],
+ inc:{ko:'재료 일체, 액자, 차',en:'All materials, frame, tea',ja:'材料一式、額、お茶'}},
+{id:'haedam-sunrise',t:'haedam',type:'templestay',price:30000,cap:20,langs:['ko','en','ja'],seed:17,
+ n:{ko:'해돋이 걷기 명상',en:'Sunrise walking meditation',ja:'日の出の歩く瞑想'},dur:{ko:'1시간 30분',en:'1.5 hours',ja:'1時間30分'},
+ d:{ko:'해 뜨기 전 바닷가 길을 스님과 함께 천천히 걸으며 호흡에 집중합니다. 해가 오르면 법당에서 짧은 좌선으로 마무리합니다.',en:'Walk slowly along the shore with a monk before sunrise, then close with a short seated meditation.',ja:'日の出前の海辺の道を僧侶とともにゆっくり歩き、呼吸に集中します。日が昇ったら法堂で短い坐禅をして締めくくります。'},
+ s:[['06:00',{ko:'집결, 걷기 명상 안내',en:'Meet, introduction',ja:'集合、歩く瞑想の案内'}],['06:20',{ko:'바닷가 걷기 명상',en:'Shore walking meditation',ja:'海辺の歩く瞑想'}],['07:10',{ko:'좌선',en:'Seated meditation',ja:'坐禅'}]],
+ inc:{ko:'명상 안내, 따뜻한 차',en:'Guidance, warm tea',ja:'瞑想の案内、温かいお茶'}},
+{id:'mukhyang-sutra',t:'mukhyang',type:'class',price:45000,cap:12,langs:['ko','en'],seed:23,
+ n:{ko:'사경과 명상 반나절',en:'Sutra copying and meditation',ja:'写経と瞑想 半日'},dur:{ko:'3시간',en:'3 hours',ja:'3時間'},
+ d:{ko:'붓으로 반야심경을 한 자씩 옮겨 쓰며 마음을 고요히 하는 사경 체험입니다. 삼층석탑 해설과 좌선이 함께 진행됩니다.',en:'Copy the Heart Sutra character by character with a brush, with a talk on the stone pagoda and seated meditation.',ja:'筆で般若心経を一字ずつ書き写し、心を静める写経体験です。三層石塔の解説と坐禅も行います。'},
+ s:[['13:00',{ko:'석탑 해설',en:'Stone pagoda talk',ja:'石塔の解説'}],['13:40',{ko:'사경',en:'Sutra copying',ja:'写経'}],['15:20',{ko:'좌선, 차담',en:'Meditation, tea',ja:'坐禅、茶談'}]],
+ inc:{ko:'붓과 사경지, 차',en:'Brush and paper, tea',ja:'筆と写経用紙、お茶'}},
+{id:'songha-forest',t:'songha',type:'templestay',price:110000,cap:8,langs:['ko','en'],seed:37,
+ n:{ko:'소나무 숲 쉼 템플스테이 1박 2일',en:'Pine Forest Rest Stay, 2 days 1 night',ja:'松林の休息テンプルステイ 1泊2日'},dur:{ko:'1박 2일',en:'2 days',ja:'1泊2日'},
+ d:{ko:'정해진 일정 없이 숲길을 걷고, 원하는 만큼 쉬는 휴식형 템플스테이입니다. 저녁에는 스님과 차담, 아침에는 숲 명상을 합니다.',en:'A rest-type stay with no fixed program: walk the forest and rest, with evening tea and morning forest meditation.',ja:'決まった日程なしに森の道を歩き、好きなだけ休む休息型テンプルステイです。夜は僧侶との茶談、朝は森の瞑想を行います。'},
+ s:[['15:00',{ko:'입소',en:'Check-in',ja:'チェックイン'}],['19:00',{ko:'스님과 차담',en:'Tea with a monk',ja:'僧侶との茶談'}],['06:30',{ko:'숲 명상',en:'Forest meditation',ja:'森の瞑想'}],['11:00',{ko:'퇴소',en:'Check-out',ja:'チェックアウト'}]],
+ inc:{ko:'1인실 숙박, 사찰음식 2식',en:'Single room, 2 temple meals',ja:'個室宿泊、精進料理2食'}},
+{id:'lab-backstage',t:'lab',type:'heritage',price:70000,cap:8,langs:['ko','en','ja'],seed:43,
+ n:{ko:'보존처리실·수장고 백스테이지 투어',en:'Backstage tour: conservation studio and vault',ja:'保存処理室・収蔵庫のバックステージツアー'},dur:{ko:'90분',en:'90 min',ja:'90分'},
+ d:{ko:'평소 공개되지 않는 보존처리실과 수장고를 8명 이하 소수로 둘러봅니다. 목조 유물의 손상 진단, 방충·방부 처리, 온습도 관리 현장을 보존과학자가 설명합니다.',en:'See a conservation studio and storage vault normally closed to the public, in groups of up to 8. A conservator explains damage diagnosis, insect and rot treatment, and climate control.',ja:'普段は公開されない保存処理室と収蔵庫を8名以下の少人数で見学します。木造遺物の損傷診断、防虫・防腐処理、温湿度管理の現場を保存科学者が解説します。'},
+ s:[['10:00',{ko:'안전 교육',en:'Safety briefing',ja:'安全説明'}],['10:15',{ko:'보존처리실 견학',en:'Conservation studio',ja:'保存処理室の見学'}],['10:50',{ko:'수장고 견학',en:'Storage vault',ja:'収蔵庫の見学'}],['11:20',{ko:'질의응답',en:'Q&A',ja:'質疑応答'}]],
+ inc:{ko:'보존과학자 해설, 덧신·장갑',en:'Conservator guide, shoe covers, gloves',ja:'保存科学者の解説、シューズカバー・手袋'}},
+{id:'lab-class',t:'lab',type:'heritage',price:80000,cap:10,langs:['ko','en'],seed:47,
+ n:{ko:'목조 문화재 보존 체험 클래스',en:'Wooden heritage conservation class',ja:'木造文化財の保存体験クラス'},dur:{ko:'2시간',en:'2 hours',ja:'2時間'},
+ d:{ko:'현미경으로 목재 손상을 관찰하고, 보존 처리의 기본 과정을 실습 재료로 체험합니다. 가족과 교육 단체에 맞춘 프로그램입니다.',en:'Observe wood damage under a microscope and try basic conservation steps on practice materials. Suited to families and school groups.',ja:'顕微鏡で木材の損傷を観察し、保存処理の基本工程を実習用の材料で体験します。ご家族や教育団体向けのプログラムです。'},
+ s:[['14:00',{ko:'보존과학 소개',en:'Intro to conservation science',ja:'保存科学の紹介'}],['14:30',{ko:'현미경 관찰',en:'Microscope observation',ja:'顕微鏡観察'}],['15:10',{ko:'보존 처리 실습',en:'Hands-on treatment',ja:'保存処理の実習'}]],
+ inc:{ko:'실습 재료, 수료증',en:'Materials, certificate',ja:'実習材料、修了証'}},
+{id:'premium-day',t:'unhae',type:'heritage',price:320000,cap:4,langs:['ko','en','ja'],seed:51,
+ n:{ko:'프라이빗 1일: 산사와 보존 현장',en:'Private day: mountain temple and conservation site',ja:'プライベート1日：山寺と保存の現場'},dur:{ko:'8시간',en:'8 hours',ja:'8時間'},
+ d:{ko:'전문가가 하루 동안 동행하며 사찰 해설, 사찰음식 점심, 보존 현장 견학을 함께하는 4인 이하 프라이빗 상품입니다.',en:'A private day for up to 4 with an expert: temple commentary, temple-food lunch and a conservation site visit.',ja:'専門家が一日同行し、寺院の解説、精進料理の昼食、保存現場の見学をともにする4名以下のプライベート商品です。'},
+ s:[['09:00',{ko:'숙소 픽업',en:'Hotel pickup',ja:'ホテル送迎'}],['10:30',{ko:'운해사 해설',en:'Unhaesa with an expert',ja:'雲海寺の解説'}],['12:30',{ko:'사찰음식 점심',en:'Temple-food lunch',ja:'精進料理の昼食'}],['14:30',{ko:'보존 현장 견학',en:'Conservation site',ja:'保存現場の見学'}]],
+ inc:{ko:'전문가 동행, 차량, 점심',en:'Expert, car, lunch',ja:'専門家の同行、車両、昼食'}}
+];
+
+const HL={templestay:{ko:['새벽 예불과 스님과의 차담','사찰음식과 발우공양','외국인 참가자를 위한 사전 안내 영상'],en:['Dawn chanting and tea with a monk','Temple food and a formal monastic meal','Pre-arrival guide video for international guests'],ja:['夜明けの礼仏と僧侶との茶談','精進料理と鉢盂供養','海外の参加者向けの事前案内動画']},tour:{ko:['보존과학자의 전각·단청 해설','목조 건축이 수백 년을 버티는 비결','경내 찻집에서 차담'],en:['Conservator talks on halls and dancheong','How wooden halls last for centuries','Tea on the temple grounds'],ja:['保存科学者による堂宇・丹青の解説','木造建築が数百年持ちこたえる秘訣','境内の茶房で茶談']},class:{ko:['재료 일체 제공, 초보자 환영','완성 작품은 가져갑니다','스님 또는 전문 강사 진행'],en:['All materials, beginners welcome','Take your work home','Led by a monk or specialist'],ja:['材料一式付き、初心者歓迎','完成作品はお持ち帰り','僧侶または専門講師が担当']},heritage:{ko:['평소 비공개 공간, 8명 이하 소수','보존처리 과정을 눈앞에서','보존과학자와 질의응답'],en:['Normally closed spaces, max 8 guests','Conservation work up close','Q&A with conservators'],ja:['普段は非公開の空間、8名以下の少人数','保存処理を目の前で','保存科学者との質疑応答']}};
+
+/* photo plan: every slot has its own photo; FB = temporary fallback until the new photo is uploaded */
+const COVER={'unhae-stay':'stay-cover','unhae-tour':'tour-cover','haedam-dancheong':'dc-cover','haedam-sunrise':'sunrise-cover','mukhyang-sutra':'sutra','songha-forest':'forest-cover','lab-backstage':'bs-cover','lab-class':'wood','premium-day':'pr-cover'};
+const FB={'stay-cover':'room','tour-cover':'dancheong','dc-cover':'cat-class','sunrise-cover':'haedam','forest-cover':'songha','bs-cover':'cat-heritage','pr-cover':'unhae'};
+const GAL={'unhae-stay':['meal','room'],'unhae-tour':['dancheong','tour-gate'],'haedam-dancheong':['dc-artwork','dc-pigments'],'haedam-sunrise':['sunrise-zen','sunrise-tea'],'mukhyang-sutra':['sutra-pagoda','tea'],'songha-forest':['forest-walk','forest-tea'],'lab-backstage':['bs-vault','bs-diagnosis'],'lab-class':['cls-microscope','cls-family'],'premium-day':['pr-lunch','pr-site']};
+const coverKey=e=>PHOTOS[COVER[e.id]]?COVER[e.id]:(FB[COVER[e.id]]||COVER[e.id]);
+const galKeys=e=>{const c=coverKey(e);return [c,...GAL[e.id].filter(k=>PHOTOS[k]&&k!==c)]};
+
+const P={
+ko:{h:'사찰·종단 입점 안내',p:'외국인 방문객을 위한 다국어 예약 창구를 비용 부담 없이 여는 방법입니다. 문화재 보존 전문 기업 한켐과 협력해, 연계 사찰부터 종단별 책임자 안내를 거쳐 단계적으로 입점합니다. 아래 조건은 협의로 확정합니다.',
+ ben:[['외국인 예약 창구 무료 개설','한국어·영어·일본어 상품 페이지와 해외 카드 결제. 중국어는 2단계에 추가합니다.'],['사찰 페이지 제작 대행','사진과 프로그램 정보만 주시면 다국어 페이지 제작과 번역 감수를 맡습니다.'],['휴대폰으로 예약 관리','당일 명단 확인, 정원 조정, 휴무일 설정, 월별 정산 내역 조회.'],['다국어 사찰 소개 콘텐츠','전각·불상·사찰의 역사를 보존과학 전문가가 감수한 다국어 해설로 소개합니다.'],['문화유산 보존과 연결','수리 시주 모금(2단계)과 보존과학 전문가 감수로 사찰 문화재 보존을 돕습니다.']],
+ cond:'입점 조건',th:['항목','창립 파트너 사찰','일반 입점'],rows:[['월 사용료','첫 1년 0원','월 10만 원 (첫 3개월 무료)'],['예약 수수료','결제액의 10%','결제액의 10~12%'],['페이지 제작·번역','무료','무료']],settle:['정산','PG사 정산지급대행으로 사찰 계좌에 직접 지급 (월 1회)'],ex:'예: 9만 원 템플스테이 1명 예약 시 사찰 정산 81,000원, 플랫폼 수수료 9,000원 (창립 파트너 기준).',
+ prin:'사찰 운영 원칙 존중',pl:['일정, 정원, 공개 범위는 사찰이 정합니다. 수행 공간은 비공개로 설정할 수 있습니다.','종교 의례를 상업 상품으로 포장하지 않습니다. 모든 안내문은 사찰이 최종 확인합니다.','종단의 공식 템플스테이 예약 채널과 경쟁하지 않습니다. 공식 채널에 등록된 프로그램은 공식 예약 페이지로 연결할 수 있습니다.'],
+ fh:'입점 절차 (사찰당 약 1주)',flow:[['신청','종단 책임자를 통해 또는 아래 양식으로 신청'],['정보 수집','사진, 프로그램, 일정, 정원, 가격'],['페이지 제작','다국어 페이지와 해설 콘텐츠 제작 (약 3일)'],['사찰 확인','내용·가격·공개 범위 확인 후 승인'],['공개','예약 접수 시작, 정산 계좌 등록']],
+ coh:'종단별 협력 구조',coth:['주체','역할'],co:[['종단 협력 책임자','소속 사찰 안내, 입점 희망 사찰 취합, 종단 소개 내용 확인'],['한켐','연계 사찰 소개, 보존 현장 상품 제공, 문화재 해설 감수'],['플랫폼 운영','페이지 제작·번역, 결제·정산, 고객 응대, 종단별 예약 통계 보고'],['입점 사찰','프로그램 정보 제공, 현장 운영']],
+ ah:'입점 신청',ap:'담당자가 3일 안에 연락드립니다.',f:['사찰명','종단','지역','담당자','운영 중이거나 희망하는 프로그램'],orders:['대한불교조계종','한국불교태고종','대한불교천태종','대한불교진각종','기타 종단'],other:'기타',ph:'예: 1박 2일 템플스테이, 사찰 해설, 차담',sb:'신청하기',ok:n=>`${n} 입점 신청이 접수되었습니다.`,okP:'담당자가 3일 안에 연락드리고, 페이지 제작을 시작합니다.',tmp:'사찰'},
+en:{h:'For temples and Buddhist orders',p:'How temples can open a multilingual booking channel for international visitors at no cost. Working with Hanchem, a heritage conservation company, temples join step by step: first Hanchem’s partner temples, then temples introduced through each order’s representative. Final terms are set by agreement.',
+ ben:[['Free international booking channel','Program pages in Korean, English and Japanese with overseas card payment. Chinese comes in phase 2.'],['We build your temple page','Send photos and program details; we create the multilingual page and review the translation.'],['Manage bookings on your phone','Daily guest lists, capacity, closed days and monthly settlement in one place.'],['Multilingual temple stories','Halls, Buddha statues and temple history, with commentary reviewed by conservation experts.'],['Linked to heritage conservation','Repair donation campaigns (phase 2) and expert review help temples care for their heritage.']],
+ cond:'Partner terms',th:['Item','Founding partner temples','Standard'],rows:[['Monthly fee','Free for the first year','KRW 100,000/month (first 3 months free)'],['Booking commission','10% of payment','10–12% of payment'],['Page creation and translation','Free','Free']],settle:['Settlement','Paid directly to the temple account through the payment provider’s settlement service (monthly)'],ex:'Example: one guest books a KRW 90,000 temple stay. The temple receives KRW 81,000 and the platform KRW 9,000 (founding partner terms).',
+ prin:'Respecting how temples run',pl:['Temples decide schedule, capacity and access. Practice areas can stay private.','Religious rites are not packaged as commercial products. Temples approve all text.','We do not compete with the orders’ official temple stay channels. Programs listed there can link to the official booking page.'],
+ fh:'How to join (about 1 week per temple)',flow:[['Apply','Through your order’s representative or the form below'],['Information','Photos, programs, schedule, capacity, prices'],['Page creation','Multilingual page and commentary (about 3 days)'],['Temple review','Approve content, prices and access'],['Go live','Bookings open, settlement account registered']],
+ coh:'Cooperation with Buddhist orders',coth:['Party','Role'],co:[['Order representative','Informs member temples, gathers interested temples, reviews order information'],['Hanchem','Introduces partner temples, provides conservation-site programs, reviews heritage commentary'],['Platform operator','Page creation and translation, payment and settlement, customer service, booking reports by order'],['Partner temple','Provides program information, runs programs on site']],
+ ah:'Apply to join',ap:'Our team will contact you within 3 days.',f:['Temple name','Order','Region','Contact person','Programs you run or plan'],orders:['Jogye Order','Taego Order','Cheontae Order','Jingak Order','Other'],other:'Other',ph:'e.g. overnight temple stay, guided tour, tea ceremony',sb:'Apply',ok:n=>`Application received for ${n}.`,okP:'Our team will contact you within 3 days and start building your page.',tmp:'your temple'},
+ja:{h:'寺院・宗派向け参加案内',p:'海外からの訪問者向けの多言語予約窓口を、費用負担なく開設する方法です。文化財保存の専門企業ハンケムと協力し、連携寺院から始めて、各宗派の担当者を通じて段階的に参加いただきます。条件は協議のうえ確定します。',
+ ben:[['外国人向け予約窓口を無料で開設','韓国語・英語・日本語の商品ページと海外カード決済。中国語は第2段階で追加します。'],['寺院ページの制作代行','写真とプログラム情報をいただければ、多言語ページの制作と翻訳監修を行います。'],['スマホで予約管理','当日の名簿確認、定員調整、休業日設定、月別の精算履歴を確認できます。'],['多言語の寺院紹介コンテンツ','堂宇・仏像・寺院の歴史を、保存科学の専門家が監修した多言語解説で紹介します。'],['文化遺産の保存とつながる','修理のための寄進募集（第2段階）と専門家の監修で、寺院の文化財保存を支えます。']],
+ cond:'参加条件',th:['項目','創立パートナー寺院','一般参加'],rows:[['月額利用料','初年度0円','月10万ウォン（最初の3か月無料）'],['予約手数料','決済額の10%','決済額の10〜12%'],['ページ制作・翻訳','無料','無料']],settle:['精算','決済代行会社の精算支払代行で寺院口座へ直接支払い（月1回）'],ex:'例：9万ウォンのテンプルステイに1名が予約した場合、寺院への精算は81,000ウォン、プラットフォーム手数料は9,000ウォン（創立パートナー基準）。',
+ prin:'寺院の運営方針を尊重',pl:['日程・定員・公開範囲は寺院が決めます。修行の空間は非公開にできます。','宗教儀礼を商業商品として扱いません。すべての案内文は寺院が最終確認します。','宗派公式のテンプルステイ予約窓口と競合しません。公式窓口に登録されたプログラムは公式予約ページへつなげられます。'],
+ fh:'参加の流れ（1寺院あたり約1週間）',flow:[['申請','宗派の担当者経由、または下記フォームから'],['情報収集','写真、プログラム、日程、定員、価格'],['ページ制作','多言語ページと解説コンテンツ（約3日）'],['寺院の確認','内容・価格・公開範囲を確認して承認'],['公開','予約受付開始、精算口座の登録']],
+ coh:'宗派との協力体制',coth:['主体','役割'],co:[['宗派の協力担当者','所属寺院への案内、参加希望寺院の取りまとめ、宗派紹介内容の確認'],['ハンケム','連携寺院の紹介、保存現場の商品提供、文化財解説の監修'],['プラットフォーム運営','ページ制作・翻訳、決済・精算、顧客対応、宗派別の予約統計報告'],['参加寺院','プログラム情報の提供、現地運営']],
+ ah:'参加申請',ap:'担当者が3日以内にご連絡します。',f:['寺院名','宗派','地域','担当者','運営中または希望のプログラム'],orders:['曹渓宗','太古宗','天台宗','真覚宗','その他の宗派'],other:'その他',ph:'例：1泊2日テンプルステイ、寺院解説、茶談',sb:'申請する',ok:n=>`${n}の参加申請を受け付けました。`,okP:'担当者が3日以内にご連絡し、ページ制作を始めます。',tmp:'寺院'}};
+
+const A={
+ko:{crumb:'파트너 관리자 · 운해사',h:'12월 예약 현황',k:[['이번 달 예약','42건'],['예약 인원','96명'],['외국인 비율','71%'],['정산 예정','3,402,000원']],today:'오늘 명단 · 12월 5일',th:['시간','예약자','국적','해설 언어','인원','상태'],st:['확정','결제 대기'],nat:{uk:'영국',jp:'일본',kr:'한국',de:'독일',us:'미국',etc:'기타'},qr:'현장에서는 예약 QR을 찍어 출석을 확인합니다.',seats:'템플스테이 잔여석',days:['12/12 (토)','12/13 (일)','12/19 (토)','12/20 (일)'],byNat:'국적별 예약',set:'정산 예정 (12월분)',sth:['상품','결제액','수수료 10%','사찰 정산'],sp:['구름바다 새벽 템플스테이','보존 전문가와 걷는 반나절'],sum:'합계',sn:'PG사 정산지급대행으로 다음 달 10일 사찰 계좌에 직접 지급됩니다.'},
+en:{crumb:'Partner admin · Unhaesa',h:'December bookings',k:[['Bookings this month','42'],['Guests','96'],['International guests','71%'],['Payout due','KRW 3,402,000']],today:'Today’s guests · Dec 5',th:['Time','Guest','Country','Language','Guests','Status'],st:['Confirmed','Awaiting payment'],nat:{uk:'UK',jp:'Japan',kr:'Korea',de:'Germany',us:'USA',etc:'Other'},qr:'Guests check in on site by scanning their booking QR.',seats:'Temple stay seats left',days:['Sat 12/12','Sun 12/13','Sat 12/19','Sun 12/20'],byNat:'Bookings by country',set:'Payout due (December)',sth:['Program','Payments','Commission 10%','Temple payout'],sp:['Sea of Clouds Temple Stay','Half-day walk with a conservator'],sum:'Total',sn:'Paid directly to the temple account on the 10th of the following month through the payment provider’s settlement service.'},
+ja:{crumb:'パートナー管理 · 雲海寺',h:'12月の予約状況',k:[['今月の予約','42件'],['予約人数','96名'],['外国人の割合','71%'],['精算予定','3,402,000ウォン']],today:'本日の名簿 · 12月5日',th:['時間','予約者','国籍','解説言語','人数','状態'],st:['確定','決済待ち'],nat:{uk:'イギリス',jp:'日本',kr:'韓国',de:'ドイツ',us:'アメリカ',etc:'その他'},qr:'現地では予約QRを読み取って出席を確認します。',seats:'テンプルステイ残席',days:['12/12（土）','12/13（日）','12/19（土）','12/20（日）'],byNat:'国籍別の予約',set:'精算予定（12月分）',sth:['商品','決済額','手数料10%','寺院への精算'],sp:['雲海の夜明けテンプルステイ','保存専門家と歩く半日'],sum:'合計',sn:'決済代行会社の精算支払代行により、翌月10日に寺院口座へ直接支払われます。'}};
+
+let lang='ko';{const n=(navigator.language||'ko').slice(0,2);if(n==='ja')lang='ja';else if(n!=='ko')lang='en'}try{const s=localStorage.getItem('sansaro-lang');if(s&&T[s])lang=s}catch(e){}
+const _q=(new URLSearchParams(location.search).get('lang'))||window.FORCE_LANG;if(_q&&T[_q])lang=_q;
+const st={type:'all',region:'all',gl:'all',date:''};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=()=>T[lang];
+const L=o=>o?(o[lang]||o.en||o.ko):'';
+const won=n=>'₩'+n.toLocaleString('ko-KR');
+const LN={ko:'한국어',en:'English',ja:'日本語'};
+const tmp=id=>TEMPLES.find(x=>x.id===id);
+const TONE={templestay:['#3d4a3f','#1d2620'],tour:['#5a4a36','#2a2119'],class:['#6a3b2c','#2e1a14'],heritage:['#3b4148','#1b1e22'],temple:['#44503f','#1e241c'],hero:['#3a4637','#151a14']};
+function rnd(seed){let s=seed*9301+49297;return()=>(s=s*16807%2147483647)/2147483647}
+function pick(keys){for(const k of keys)if(PHOTOS[k])return k;return null}
+function ph(keys,tone,cls='',tag=true){const k=pick(keys),g=TONE[tone]||TONE.temple;return `<div class="ph ${cls}">${k?`<img src="${PHOTOS[k].src}" alt="" loading="lazy">`:`<div class="pl" style="background:linear-gradient(160deg,${g[0]},${g[1]})"></div>`}</div>`}
+const ICON=[`<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 14l6 6L23 8"/></svg>`,`<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="20" height="18" rx="2"/><path d="M4 11h20M9 3v6M19 3v6"/></svg>`,`<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="14" r="10"/><path d="M4 14h20M14 4c4 4 4 16 0 20M14 4c-4 4-4 16 0 20"/></svg>`,`<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="12" width="18" height="12" rx="2"/><path d="M9 12V8a5 5 0 0110 0v4"/></svg>`];
+
+function card(e){const x=t(),tp=tmp(e.t);return `<a class="card" href="#exp-${e.id}">${ph([coverKey(e)],e.type)}<div class="m">${esc(L(tp.name))} · ${esc(L(REG[tp.region]))} · ${esc(L(e.dur))}</div><div class="t">${esc(L(e.n))}</div><div class="f"><span class="pill g">${x.free}</span>${e.langs.map(l=>`<span class="pill">${LN[l]}</span>`).join('')}</div><div class="price">${won(e.price)} <small>${x.pp}</small></div></a>`}
+function filtered(){return EXP.filter(e=>(st.type==='all'||e.type===st.type)&&(st.region==='all'||tmp(e.t).region===st.region)&&(st.gl==='all'||e.langs.includes(st.gl)))}
+const HERO_SET=['hero','hero-2','hero-3','hero-4'];let heroTimer=null;
+function heroSlides(){const ks=HERO_SET.filter(k=>PHOTOS[k]);if(!ks.length)return ph(['hero'],'hero','',false);
+ return `<div class="ph hero-slides">${ks.map((k,i)=>`<img src="${PHOTOS[k].src}" alt="" class="kb kb${i%4}${i===0?' on':''}" ${i? 'loading="lazy"':'fetchpriority="high"'}>`).join('')}<div class="mist m1"></div><div class="mist m2"></div></div>`}
+function startHero(){clearInterval(heroTimer);const imgs=document.querySelectorAll('.hero-slides img');if(imgs.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let i=0;
+ heroTimer=setInterval(()=>{if(!document.body.contains(imgs[0])){clearInterval(heroTimer);return}imgs[i].classList.remove('on');i=(i+1)%imgs.length;const n=imgs[i];n.style.animation='none';void n.offsetWidth;n.style.animation='';n.classList.add('on')},8000)}
+function vHome(){const x=t();const types=['templestay','tour','class','heritage'];return `<section class="hero">${heroSlides()}<div class="in"><h1>${x.h1}</h1><p>${x.hp}</p>
+<form class="search" id="sf"><label>${x.where}<select id="fRegion"><option value="all">${x.any}</option>${Object.keys(REG).map(k=>`<option value="${k}" ${st.region===k?'selected':''}>${L(REG[k])}</option>`).join('')}</select></label><label>${x.type}<select id="fType">${Object.keys(x.types).map(k=>`<option value="${k}" ${st.type===k?'selected':''}>${x.types[k]}</option>`).join('')}</select></label><label>${x.date}<input type="date" id="fDate" value="${st.date}"></label><label>${x.lang}<select id="fLang"><option value="all">${x.any}</option>${['ko','en','ja'].map(l=>`<option value="${l}" ${st.gl===l?'selected':''}>${LN[l]}</option>`).join('')}</select></label><button class="btn gold" type="submit">${x.searchBtn}</button></form></div></section>
+<section class="band" style="padding-block:28px"><div class="wrap trust">${x.trust.map((r,i)=>`<div>${ICON[i]}<span><b>${r[0]}</b>${r[1]}</span></div>`).join('')}</div></section>
+<section class="band" style="padding-bottom:0"><div class="wrap"><div class="sec-hd"><h2>${x.cats}</h2></div><div class="cats">${types.map(k=>`<button class="cat ${st.type===k?'on':''}" data-type="${k}">${ph(['cat-'+k],k,'',false)}<div class="t"><b>${x.types[k]}</b><span>${x.typeSub[k]}</span></div></button>`).join('')}</div></div></section>
+<section class="band" id="list"><div class="wrap"><div class="sec-hd"><div><h2>${st.type==='all'?x.feat:x.types[st.type]}</h2><p>${x.featP}</p></div>${st.type!=='all'||st.region!=='all'||st.gl!=='all'?`<button class="chip" data-type="all">${x.all}</button>`:''}</div><div class="grid">${filtered().map(card).join('')||`<p class="note">${x.none}</p>`}</div></div></section>
+<section class="feature">${ph(['storage'],'heritage','',false)}<div class="in"><h2>${x.fh}</h2><p>${x.fp}</p><a class="btn gold" href="#exp-lab-backstage">${x.fb}</a></div></section>
+<section class="band"><div class="wrap"><div class="sec-hd"><div><h2>${x.tt}</h2><p>${x.ttP}</p></div><a class="more" href="#temples">${x.all}</a></div><div class="temples">${TEMPLES.slice(0,4).map(tp=>`<a class="tcard" href="#temple-${tp.id}">${ph([tp.id],'temple')}<div><div class="o">${esc(L(tp.order))}</div><h3>${esc(L(tp.name))}</h3><div class="note">${esc(L(REG[tp.region]))}</div></div></a>`).join('')}</div>
+<h2 style="margin:56px 0 18px">${x.reg}</h2><div class="regions">${Object.keys(REG).map(k=>`<button class="chip" data-region="${k}">${L(REG[k])}<b>${EXP.filter(e=>tmp(e.t).region===k).length}</b></button>`).join('')}</div></div></section>
+<section class="band cta"><div class="wrap split"><div><h2>${x.ct}</h2><p style="color:var(--muted);margin:10px 0 0">${x.cp}</p><ul>${x.cl.map(c=>`<li>${c}</li>`).join('')}</ul><a class="btn" href="#partner">${x.cb}</a></div>${ph(['hall'],'temple','',false)}</div></section>`}
+
+function vExp(id){const e=EXP.find(x=>x.id===id);if(!e)return vHome();const x=t(),tp=tmp(e.t),hl=HL[e.type];return `<section class="band" style="padding-top:28px"><div class="wrap"><div class="crumb"><a href="#home">${x.back}</a> › ${esc(x.types[e.type])} › ${esc(L(tp.name))}</div>
+${(()=>{const g=galKeys(e);return `<div class="gal g${g.length}">${g.map(k=>ph([k],e.type)).join('')}</div>`})()}
+<div class="dt"><div><div class="note">${esc(L(tp.name))} · ${esc(L(tp.order))} · ${esc(L(REG[tp.region]))}</div><h1>${esc(L(e.n))}</h1>
+<div class="facts"><div>${x.dur}<b>${esc(L(e.dur))}</b></div><div>${x.cap}<b>${e.cap}</b></div><div>${x.gl}<b>${e.langs.map(l=>LN[l]).join(', ')}</b></div><div>${x.bkL}<b>${x.inst} · ${x.free}</b></div></div>
+<section><h3>${x.hl}</h3><ul class="hl">${(hl[lang]||hl.en).map(h=>`<li>${esc(h)}</li>`).join('')}</ul></section>
+<section><h3>${x.ov}</h3><p style="margin:0">${esc(L(e.d))}</p></section>
+<section><h3>${x.sch}</h3><ul class="sched">${e.s.map(s=>`<li><b>${s[0]}</b><span>${esc(L(s[1]))}</span></li>`).join('')}</ul></section>
+<section class="two"><div><h3>${x.inc}</h3><p style="margin:0">${esc(L(e.inc))}</p></div><div><h3>${x.exc}</h3><p style="margin:0">${x.excT}</p></div></section>
+<section><h3>${x.meet}</h3><p style="margin:0">${x.meetT}</p></section>
+<section><h3>${x.pol}</h3><p style="margin:0">${x.polT}</p></section>
+<section><h3>${x.etq}</h3><ul class="hl">${x.etqT.map(h=>`<li>${h}</li>`).join('')}</ul></section>
+<section><h3>${x.host}</h3><a class="host" href="#temple-${tp.id}" style="text-decoration:none">${ph([tp.id],'temple','',false)}<div><div class="note">${esc(L(tp.order))}</div><b class="serif" style="font-size:20px">${esc(L(tp.name))}</b><p class="note" style="margin:4px 0 0">${esc(L(tp.d))}</p></div></a></section>
+<section><h3>${x.faq}</h3>${x.faqs.map(f=>`<details><summary>${f[0]}</summary><p style="margin:8px 0 0">${f[1]}</p></details>`).join('')}</section>
+<section style="border:0"><h3>${x.rev}</h3><div class="pending">${x.revP}</div></section></div>
+<aside class="box sticky"><div class="price" style="font-size:26px">${won(e.price)} <small>${x.pp}</small></div><div class="f" style="display:flex;gap:6px;margin:10px 0 16px"><span class="pill g">${x.free}</span><span class="pill g">${x.inst}</span></div><button class="btn gold" style="width:100%" data-book="${e.id}">${x.book}</button><p class="note" style="text-align:center;margin:10px 0 0">${x.bookN}</p></aside></div></div></section>`}
+
+function vTemple(id){const tp=tmp(id);if(!tp)return vHome();const x=t();return `<section class="band" style="padding-top:28px"><div class="wrap"><div class="crumb"><a href="#home">${x.back}</a></div><div class="split" style="align-items:center">${ph([tp.id],'temple').replace('class="ph "','class="ph" style="border-radius:18px;aspect-ratio:4/3"')}<div><div style="color:var(--gold);font-weight:700">${esc(L(tp.order))}</div><h1 style="font-size:clamp(32px,4vw,48px);margin:6px 0 12px">${esc(L(tp.name))}</h1><p>${esc(L(tp.d))}</p><p class="note">${esc(L(REG[tp.region]))}</p></div></div>
+<h2 style="margin:48px 0 20px">${x.progs}</h2><div class="grid">${EXP.filter(e=>e.t===id).map(card).join('')}</div></div></section>`}
+
+function vTemples(){const x=t();return `<section class="band"><div class="wrap"><h1 style="font-size:clamp(32px,4vw,46px)">${x.tt}</h1><p style="color:var(--muted)">${x.ttP}</p>${TEMPLES.map(tp=>`<div class="split" style="margin-top:36px"><a href="#temple-${tp.id}" style="display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/10">${ph([tp.id],'temple')}</a><div><div style="color:var(--gold);font-weight:700">${esc(L(tp.order))}</div><h2>${esc(L(tp.name))}</h2><p>${esc(L(tp.d))}</p><a class="btn ghost" href="#temple-${tp.id}">${x.progs} (${EXP.filter(e=>e.t===tp.id).length})</a></div></div>`).join('')}</div></section>`}
+function vPartner(){const p=P[lang];return `<section class="band"><div class="wrap"><h1 style="font-size:clamp(32px,4vw,46px)">${p.h}</h1><p style="color:var(--muted);max-width:46em;font-size:17px">${p.p}</p>
+<div class="ben">${p.ben.map(b=>`<div><h3>${b[0]}</h3><p>${b[1]}</p></div>`).join('')}</div></div></section>
+<section class="band cta"><div class="wrap split" style="align-items:start"><div><h2>${p.cond}</h2><div class="scroll" style="margin-top:16px"><table><thead><tr>${p.th.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${p.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}<tr><td>${p.settle[0]}</td><td colspan="2">${p.settle[1]}</td></tr></tbody></table></div><p class="note">${p.ex}</p></div>
+<div><h2>${p.prin}</h2><ul>${p.pl.map(l=>`<li>${l}</li>`).join('')}</ul></div></div></section>
+<section class="band"><div class="wrap"><h2>${p.fh}</h2><div class="flow">${p.flow.map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('')}</div>
+<h2 style="margin-top:48px">${p.coh}</h2><div class="scroll" style="margin-top:16px"><table><thead><tr>${p.coth.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${p.co.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div></div></section>
+<section class="band cta"><div class="wrap split" style="align-items:start"><div><h2>${p.ah}</h2><p style="color:var(--muted)">${p.ap}</p></div>
+<form class="box" id="apply"><div class="form2"><label class="fl">${p.f[0]}<input id="aName" required></label><label class="fl">${p.f[1]}<select id="aOrder">${p.orders.map(o=>`<option>${o}</option>`).join('')}</select></label><label class="fl">${p.f[2]}<select id="aReg">${Object.keys(REG).map(k=>`<option>${L(REG[k])}</option>`).join('')}<option>${p.other}</option></select></label><label class="fl">${p.f[3]}<input id="aPerson"></label></div><label class="fl">${p.f[4]}<textarea id="aProg" rows="3" placeholder="${p.ph}"></textarea></label><div class="row2"><button class="btn" type="submit">${p.sb}</button></div><div id="applyOk"></div></form></div></section>`}
+
+function vAdmin(){const a=A[lang];const rows=[['09:30','Emma W.','uk','English',2,0],['10:00','佐藤 由美','jp','日本語',1,0],['14:00','김민서','kr','한국어',3,0],['14:00','Lukas M.','de','English',2,1]];const cap=[[12,12],[9,12],[6,12],[3,12]];const nat=[['us',24],['jp',19],['kr',29],['de',12],['etc',16]];
+ return `<section class="band"><div class="wrap"><div class="crumb">${a.crumb}</div><h1 style="font-size:clamp(30px,4vw,42px);margin-bottom:22px">${a.h}</h1>
+<div class="kpis">${a.k.map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}</div>
+<div class="split" style="margin-top:28px;align-items:start"><div class="box"><h3>${a.today}</h3><div class="scroll"><table><thead><tr>${a.th.map((h,i)=>`<th${i===4?' class="n"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${a.nat[r[2]]}</td><td>${r[3]}</td><td class="n">${r[4]}</td><td>${a.st[r[5]]}</td></tr>`).join('')}</tbody></table></div><p class="note">${a.qr}</p></div>
+<div class="box"><h3>${a.seats}</h3><div class="bars">${cap.map((c,i)=>`<div><span>${a.days[i]}</span><i style="width:${c[0]/c[1]*100}%;${c[0]>=c[1]?'background:var(--red)':''}"></i><em>${c[0]}/${c[1]}</em></div>`).join('')}</div><h3 style="margin-top:20px">${a.byNat}</h3><div class="bars">${nat.map(c=>`<div><span>${a.nat[c[0]]}</span><i style="width:${c[1]/29*100}%;background:var(--gold)"></i><em>${c[1]}%</em></div>`).join('')}</div></div></div>
+<div class="box" style="margin-top:24px"><h3>${a.set}</h3><div class="scroll"><table><thead><tr>${a.sth.map((h,i)=>`<th${i?' class="n"':''}>${h}</th>`).join('')}</tr></thead><tbody><tr><td>${a.sp[0]}</td><td class="n">2,700,000</td><td class="n">270,000</td><td class="n">2,430,000</td></tr><tr><td>${a.sp[1]}</td><td class="n">1,080,000</td><td class="n">108,000</td><td class="n">972,000</td></tr><tr><td><b>${a.sum}</b></td><td class="n"><b>3,780,000</b></td><td class="n"><b>378,000</b></td><td class="n"><b>3,402,000</b></td></tr></tbody></table></div><p class="note">${a.sn}</p></div></div></section>`}
+
+
+/* ---------- booking ---------- */
+let bk=null;
+function openBook(id){bk={e:EXP.find(x=>x.id===id),step:1,date:null,ad:2,ch:0,gl:lang,name:'',email:''};renderBook()}
+function days(){const out=[],d=new Date();for(let i=3;i<17;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);out.push(x)}return out}
+function renderBook(){const root=$('#modalRoot');if(!bk){root.innerHTML='';return}const x=t().bk,e=bk.e,r=rnd(e.seed);const tot=e.price*bk.ad+Math.round(e.price*.8)*bk.ch;const dl={ko:'ko-KR',en:'en-US',ja:'ja-JP'}[lang];
+ let body='';
+ if(bk.step===1){body=`<div class="fl">${x.d}</div><div class="dates">${days().map((d,i)=>{const left=Math.max(0,Math.floor(r()*e.cap)-(i%5===2?99:0));const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();return `<button data-date="${k}" ${left?'':'disabled'} class="${bk.date===k?'on':''}"><span>${d.toLocaleDateString(dl,{weekday:'short'})}</span><b>${d.getDate()}</b><span>${left?x.left+' '+left:x.full}</span></button>`}).join('')}</div>
+ <div class="ppl"><span>${x.ad}<br><small class="note">${won(e.price)}</small></span><div class="ctr"><button data-p="ad-1">−</button><b>${bk.ad}</b><button data-p="ad1">+</button></div></div><div class="ppl"><span>${x.ch}<br><small class="note">${won(Math.round(e.price*.8))}</small></span><div class="ctr"><button data-p="ch-1">−</button><b>${bk.ch}</b><button data-p="ch1">+</button></div></div>
+ <label class="fl">${x.gl}<select id="bGl">${e.langs.map(l=>`<option value="${l}" ${bk.gl===l?'selected':''}>${LN[l]}</option>`).join('')}</select></label>`}
+ else if(bk.step===2){body=`<label class="fl">${x.nm}<input id="bName" value="${esc(bk.name)}" autocomplete="name"></label><label class="fl">${x.em}<input id="bEmail" type="email" value="${esc(bk.email)}" autocomplete="email"></label><div class="fl">${x.pay}</div><div class="pays">${x.pays.map(p=>`<div>${p}</div>`).join('')}</div><p class="note">${x.payN}</p><p class="note" id="bErr" style="color:var(--red)"></p>`}
+ else body=`<div class="ok"><b>${x.done}</b><p style="margin:6px 0 0">${x.doneP}</p></div><p class="note">${x.no} SSR-${String(e.seed*137+bk.ad*7).padStart(6,'0')} · ${esc(L(e.n))} · ${bk.date||''} · ${bk.ad+bk.ch}</p>`;
+ root.innerHTML=`<div class="ov" id="ov"><div class="modal" role="dialog" aria-modal="true"><h3>${x.t} · ${esc(L(e.n))}</h3><div class="steps">${[1,2,3].map(i=>`<span class="${i<=bk.step?'on':''}"></span>`).join('')}</div>${body}${bk.step<3?`<div class="sum"><span>${x.tot}</span><span>${won(tot)}</span></div>`:''}<div class="row2">${bk.step===2?`<button class="btn ghost" id="bPrev">${x.prev}</button>`:''}${bk.step===1?`<button class="btn ghost" id="bClose">${x.close}</button><button class="btn" id="bNext" ${bk.date?'':'disabled style="opacity:.5"'}>${x.next}</button>`:bk.step===2?`<button class="btn" id="bConf">${x.conf}</button>`:`<button class="btn" id="bClose">${x.close}</button>`}</div></div></div>`}
+document.addEventListener('click',ev=>{if(ev.target.id==='ov'){bk=null;renderBook();return}
+ const g=ev.target.closest('button');if(!g)return;
+ if(g.dataset.book){openBook(g.dataset.book);return}
+ if(g.dataset.region){st.region=g.dataset.region;st.type='all';if(location.hash&&location.hash!=='#home'){location.hash='home'}render();setTimeout(()=>$('#list')?.scrollIntoView({behavior:'smooth'}),0);return}
+ if(g.dataset.type){st.type=g.dataset.type;if(g.dataset.type==='all'){st.region='all';st.gl='all'}render();setTimeout(()=>$('#list')?.scrollIntoView({behavior:'smooth'}),0);return}
+ if(g.dataset.l){lang=g.dataset.l;try{localStorage.setItem('sansaro-lang',lang)}catch(e){}render();if(bk)renderBook();return}
+ if(!bk)return;
+ if(g.dataset.date){bk.date=g.dataset.date;renderBook();return}
+ if(g.dataset.p){const k=g.dataset.p.slice(0,2),d=+g.dataset.p.slice(2);bk[k]=Math.max(k==='ad'?1:0,Math.min(bk.e.cap,bk[k]+d));renderBook();return}
+ if(g.id==='bClose'){bk=null;renderBook();return}
+ if(g.id==='bNext'&&bk.date){bk.step=2;renderBook();return}
+ if(g.id==='bPrev'){bk.step=1;renderBook();return}
+ if(g.id==='bConf'){bk.name=$('#bName').value.trim();bk.email=$('#bEmail').value.trim();if(!bk.name||!bk.email){$('#bErr').textContent=t().bk.req;return}bk.step=3;renderBook();return}
+});
+document.addEventListener('change',ev=>{const id=ev.target.id;if(id==='bGl'&&bk)bk.gl=ev.target.value;if(id==='bName'&&bk)bk.name=ev.target.value;if(id==='bEmail'&&bk)bk.email=ev.target.value});
+document.addEventListener('submit',ev=>{ev.preventDefault();if(ev.target.id==='sf'){st.region=$('#fRegion').value;st.type=$('#fType').value;st.gl=$('#fLang').value;st.date=$('#fDate').value;render();setTimeout(()=>$('#list')?.scrollIntoView({behavior:'smooth'}),0)}
+ if(ev.target.id==='apply'){const p=P[lang],n=$('#aName').value.trim();$('#applyOk').innerHTML=`<div class="ok"><b>${esc(p.ok(n||p.tmp))}</b><p style="margin:6px 0 0">${p.okP}</p></div>`}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&bk){bk=null;renderBook()}});
+
+/* ---------- router ---------- */
+function render(){const h=(location.hash||'#home').slice(1);const x=t();document.documentElement.lang=lang;$('#logoSub').textContent=x.sub;$('#logoName').textContent=lang==='ko'?'산사로':'Sansaro';
+ const routes=['home','temples','partner','admin'];
+ $('#nav').innerHTML=x.nav.map((n,i)=>`<a href="#${routes[i]}" class="${h===routes[i]||(i===0&&h.startsWith('exp-'))||(i===1&&h.startsWith('temple-'))?'on':''}">${n}</a>`).join('');
+ document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ let v;if(h.startsWith('exp-'))v=vExp(h.slice(4));else if(h.startsWith('temple-'))v=vTemple(h.slice(7));else if(h==='partner')v=vPartner();else if(h==='admin')v=vAdmin();else if(h==='temples')v=vTemples();else v=vHome();
+ $('#app').innerHTML=v;startHero();
+ $('#foot').innerHTML=`<div><div class="serif" style="font-size:24px;color:#fff">${lang==='ko'?'산사로':'Sansaro'}<span style="color:var(--gold)">.</span></div><div>${x.sub}</div></div><div>${x.foot}<br>© 2026 Sansaro</div>`}
+window.addEventListener('hashchange',()=>{bk=null;renderBook();render();window.scrollTo(0,0)});
+render();
+}
+</script>
